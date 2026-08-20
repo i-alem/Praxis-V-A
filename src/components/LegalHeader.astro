@@ -12,21 +12,15 @@ const { title, label, personName, orgName } = Astro.props;
 ---
 
 <div class="legal-header">
-    {label && <p class="legal-label">{label}</p>}
     <h1>{title}</h1>
+    {label && <p class="legal-label">{label}</p>}
+    {(personName || orgName) && (
+        <div class="legal-person">
+            {personName && <span class="legal-person-name">{personName}</span>}
+            {orgName && <span class="legal-person-org">{orgName}</span>}
+        </div>
+    )}
     <div class="legal-contact-info">
-        {(personName || orgName) && (
-            <div class="contact-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                    <circle cx="12" cy="7" r="4"/>
-                </svg>
-                <div class="contact-text">
-                    {personName && <span>{personName}</span>}
-                    {orgName && <span>{orgName}</span>}
-                </div>
-            </div>
-        )}
         <ContactBlock />
     </div>
 </div>
