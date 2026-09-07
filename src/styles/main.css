@@ -280,8 +280,7 @@ p {
 
 .hero-buttons {
     display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+    gap: 0.75rem;
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s ease-out 0.4s, transform 0.8s ease-out 0.4s;
@@ -290,13 +289,14 @@ p {
 .btn {
     display: inline-flex;
     align-items: center;
-    padding: 0.75rem 1.5rem;
+    padding: 0.75rem 1.25rem;
     border-radius: 0.5rem;
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
     border: 2px solid transparent;
     position: relative;
+    white-space: nowrap;
 }
 
 .btn::after {
@@ -325,6 +325,46 @@ p {
     background: transparent;
     color: #3f5068;
     border-color: #3f5068;
+}
+
+.btn-review {
+    background: transparent;
+    color: #3f5068;
+    border-color: #3f5068;
+}
+
+.hero-kassen {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out 0.3s, transform 0.8s ease-out 0.3s;
+}
+
+.hero-kassen.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-kassen-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    border: 1px solid var(--clr-border);
+    font-size: 0.875rem;
+    color: var(--clr-accent);
+    font-weight: 500;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.hero-kassen-badge svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
 }
 
 .hero-image img {
@@ -1343,6 +1383,10 @@ p {
         font-size: 2rem;
     }
 
+    .hero-kassen {
+        justify-content: center;
+    }
+
     .hero-buttons {
         justify-content: center;
     }
@@ -1638,6 +1682,16 @@ html.dark-mode, .dark-mode {
     color: white;
 }
 
+.dark-mode .btn-review {
+    border-color: white;
+    color: white;
+}
+
+.dark-mode .hero-kassen-badge {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
 .dark-mode .btn-primary::after {
     background: var(--clr-accent);
 }
@@ -1686,8 +1740,8 @@ html.dark-mode, .dark-mode {
 }
 
 .dark-mode .practice-tag {
-    color: #93a8c4;
-    border-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .dark-mode .reviews {
