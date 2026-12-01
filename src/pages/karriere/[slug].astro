@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import CareerApply from '../../components/CareerApply.astro';
+import { PRAXIS } from '../../data/config.js';
+import { JOBS } from '../../data/jobs.js';
+import '../../styles/main.css';
+
+export function getStaticPaths() {
+    return JOBS.map(job => ({ params: { slug: job.slug }, props: { job } }));
+}
+
+const { job } = Astro.props;
+const pageUrl = `${PRAXIS.siteUrl}/karriere/${job.slug}.html`;
+const mailSubject = `Bewerbung: ${job.title} – ${job.location}`;
+
+const tags = [
+    { icon: 'pin',   label: job.location },
+    { icon: 'clock', label: job.hours },
+    { icon: 'cal',   label: `Start ${job.start}` },
+];
+
+// Structured data for Google Jobs
+const jobPosting = {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: job.title,
+    description: `<p>${job.teaser}</p>`
+        + job.cards.map(c => `<p><strong>${c.title}</strong></p><ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>`).join(''),
+    datePosted: job.posted,
+    employmentType: ['FULL_TIME', 'PART_TIME'],
+    hiringOrganization: {
+        '@type': 'Organization',
+        name: PRAXIS.name,
+        sameAs: PRAXIS.siteUrl,
+        logo: `${PRAXIS.siteUrl}/logo-light.svg`,
+    },
+    jobLocation: {
+        '@type': 'Place',
+        address: {
+            '@type': 'PostalAddress',
+            ...(job.address.street && { streetAddress: job.address.street }),
+            addressLocality: job.address.locality,
+            postalCode: job.address.postalCode,
+            addressRegion: job.address.region,
+            addressCountry: 'DE',
+        },
+    },
+};
+---
+
+<Layout
+    title={`${job.title} – Karriere – Praxis Vital & Active`}
+    description={`Wir suchen ${job.title} in ${job.location}. ${job.teaser}`}
+    ogUrl={pageUrl}
+>
+    <script type="application/ld+json" set:html={JSON.stringify(jobPosting)} slot="head" />
+    <Navigation />
+    <main class="career-content">
+        <div class="container">
+            <a href="/karriere.html" class="career-back">
+                <Icon name="back" />
+                Alle Stellen
+            </a>
+
+            <header class="career-header">
+                <p class="legal-label">Karriere</p>
+                <h1>{job.title}</h1>
+                <p class="career-intro">{job.teaser}</p>
+                <div class="practice-tags">
+                    {tags.map(t => (
+                        <span class="practice-tag"><Icon name={t.icon} />{t.label}</span>
+                    ))}
+                </div>
+                <div class="career-buttons">
+                    <a href={`mailto:${PRAXIS.email}?subject=${encodeURIComponent(mailSubject)}`} class="btn btn-primary">Jetzt bewerben</a>
+                    <a href="#bewerbung" class="btn btn-secondary">So bewirbst du dich</a>
+                </div>
+            </header>
+
+            <div class="career-grid">
+                {job.cards.map(c => (
+                    <section class="career-card">
+                        <div class="career-card-icon"><Icon name={c.icon} strokeWidth={1.75} /></div>
+                        <h2>{c.title}</h2>
+                        <ul>
+                            {c.items.map(i => <li>{i}</li>)}
+                        </ul>
+                    </section>
+                ))}
+            </div>
+
+            <CareerApply title="So bewirbst du dich" subject={mailSubject}>
+                <p>
+                    Schick uns deine Unterlagen (Lebenslauf und Zeugnisse) einfach per E-Mail.
+                    Ein Anschreiben ist kein Muss – ein paar Sätze zu dir reichen völlig.
+                    Du hast vorab Fragen? Ruf uns gerne an.
+                </p>
+            </CareerApply>
+        </div>
+    </main>
+    <Footer />
+</Layout>

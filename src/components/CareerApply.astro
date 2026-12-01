@@ -1,0 +1,31 @@
+---
+import { PRAXIS } from '../data/config.js';
+import Icon from './Icon.astro';
+
+interface Props {
+    title: string;
+    subject: string;
+}
+
+const { title, subject } = Astro.props;
+const mailHref = `mailto:${PRAXIS.email}?subject=${encodeURIComponent(subject)}`;
+---
+
+<section class="career-apply" id="bewerbung">
+    <h2>{title}</h2>
+    <slot />
+    <div class="career-apply-contact">
+        <a href={mailHref} class="career-contact-link">
+            <Icon name="mail" />
+            {PRAXIS.email}
+        </a>
+        <a href={`tel:${PRAXIS.phone.replace(/\s/g, '')}`} class="career-contact-link">
+            <Icon name="phone" />
+            {PRAXIS.phone}
+        </a>
+    </div>
+    <a href={mailHref} class="btn btn-primary">Jetzt bewerben</a>
+    <p class="career-privacy">
+        Hinweise zum Umgang mit deinen Bewerbungsdaten findest du in unserer <a href="/datenschutz.html">Datenschutzerklärung</a>.
+    </p>
+</section>

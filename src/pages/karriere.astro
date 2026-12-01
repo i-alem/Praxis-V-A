@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import CareerApply from '../components/CareerApply.astro';
+import { JOBS } from '../data/jobs.js';
+import '../styles/main.css';
+---
+
+<Layout
+    title="Karriere – Praxis Vital & Active"
+    description="Offene Stellen bei Praxis Vital & Active: Physiotherapeut:innen (m/w/d) für unsere Praxis in Berlin und für Heimbesuche in Beelitz."
+    ogUrl="https://www.praxis-v-a.com/karriere.html"
+>
+    <Navigation />
+    <main class="career-content">
+        <div class="container">
+            <div class="legal-header">
+                <h1>Karriere</h1>
+                <p class="legal-label">Werde Teil unseres Teams</p>
+                <p class="career-intro">
+                    Wir wachsen und suchen Physiotherapeut:innen, die mit Herz und Know-how bei der Sache sind –
+                    in Voll- oder Teilzeit oder als Minijob. Bei uns konzentrierst du dich voll und ganz auf deine
+                    Patient:innen: Du machst nur die Dokumentation, um alles andere kümmern wir uns.
+                </p>
+            </div>
+
+            <div class="job-list">
+                {JOBS.map(job => (
+                    <a href={`/karriere/${job.slug}.html`} class="job-item">
+                        <div class="job-item-body">
+                            <h2>{job.title}</h2>
+                            <p>{job.teaser}</p>
+                            <div class="job-item-meta">
+                                <span><Icon name="pin" />{job.location}</span>
+                                <span><Icon name="clock" />{job.hours}</span>
+                                <span><Icon name="cal" />Start {job.start}</span>
+                            </div>
+                        </div>
+                        <span class="job-item-cta">
+                            Details ansehen
+                            <Icon name="arrow" />
+                        </span>
+                    </a>
+                ))}
+            </div>
+
+            <CareerApply title="Nichts Passendes dabei?" subject="Initiativbewerbung">
+                <p>
+                    Wir freuen uns auch über Initiativbewerbungen. Schick uns deine Unterlagen einfach per E-Mail
+                    oder ruf uns an.
+                </p>
+            </CareerApply>
+        </div>
+    </main>
+    <Footer />
+</Layout>
