@@ -37,14 +37,6 @@
     --clr-border:       rgba(0, 0, 0, 0.08);
     --clr-separator:    #e5e7eb;
 
-    /* Dark-mode colours (applied under .dark-mode) */
-    --clr-dm-bg:        #1f2937;
-    --clr-dm-bg-alt:    #374151;
-    --clr-dm-text:      #ffffff;
-    --clr-dm-muted:     #d1d5db;
-    --clr-dm-subtle:    #9ca3af;
-    --clr-dm-border:    rgba(255, 255, 255, 0.1);
-
     /* Typography */
     --font-serif:       'Crimson Text', serif;
     --font-sans:        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -148,18 +140,6 @@ p {
     height: 48px;
 }
 
-.nav-logo .logo-dark {
-    display: none;
-}
-
-.dark-mode .nav-logo .logo-light {
-    display: none;
-}
-
-.dark-mode .nav-logo .logo-dark {
-    display: block;
-}
-
 .nav-menu {
     display: flex;
     align-items: center;
@@ -220,7 +200,6 @@ p {
     width: auto;
     transform: scaleX(1);
 }
-
 
 .hamburger {
     display: none;
@@ -414,9 +393,7 @@ p {
     max-width: 600px;
     margin: 0 auto;
 
-
 }
-
 
 /* Services */
 .services {
@@ -713,8 +690,6 @@ p {
 .gallery-dots .carousel-dot.active {
     background: rgba(255, 255, 255, 0.95);
 }
-
-
 
 .carousel-dot {
     width: 8px;
@@ -1173,7 +1148,6 @@ p {
         display: flex;
     }
 
-
     .nav-menu {
         position: fixed;
         left: 0;
@@ -1198,13 +1172,6 @@ p {
     .nav-menu .nav-link {
         padding-top: 0.5rem;
         padding-bottom: 0.5rem;
-    }
-
-    .dark-mode .nav-menu {
-        background: rgba(31, 41, 55, 0.78);
-        backdrop-filter: blur(24px) saturate(200%);
-        -webkit-backdrop-filter: blur(24px) saturate(200%);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-menu.active {
@@ -1517,7 +1484,6 @@ p {
         margin-bottom: 2.5rem;
     }
 
-
     .gallery-slide {
         height: 280px;
     }
@@ -1554,278 +1520,10 @@ p {
     }
 }
 
-
-/* Dark Mode Toggle */
 .nav-right {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-}
-
-.dark-mode-toggle {
-    background: transparent;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: url('/cursor.svg') 16 16, pointer;
-    transition: opacity 0.2s ease;
-    padding: 0;
-    flex-shrink: 0;
-}
-
-
-.dark-mode-toggle:hover {
-    opacity: 0.6;
-}
-
-.dark-mode-toggle svg {
-    width: 20px;
-    height: 20px;
-    color: #4b5563;
-    transition: all 0.3s ease;
-    position: absolute;
-}
-
-.sun-icon {
-    opacity: 1;
-}
-
-.moon-icon {
-    opacity: 0;
-}
-
-.dark-mode .dark-mode-toggle .sun-icon {
-    opacity: 0;
-}
-
-.dark-mode .dark-mode-toggle .moon-icon {
-    opacity: 1;
-    color: white;
-}
-
-
-
-/* Dark Mode Styles */
-html.dark-mode, .dark-mode {
-    background: #1f2937;
-    color: #ffffff;
-}
-
-.dark-mode .navbar {
-    background: rgba(31, 41, 55, 0.95);
-    border-bottom-color: #374151;
-}
-
-.dark-mode .nav-logo,
-.dark-mode .nav-logo span {
-    color: #ffffff;
-}
-
-.dark-mode .nav-link {
-    color: #d1d5db;
-}
-
-.dark-mode .nav-link:hover {
-    color: #ffffff;
-}
-
-.dark-mode .nav-link::after {
-    background-color: white;
-}
-
-.dark-mode .cta-link {
-    background: white;
-    color: var(--clr-accent) !important;
-}
-
-.dark-mode .cta-link::after {
-    background: var(--clr-accent);
-}
-
-.dark-mode .cta-link:hover {
-    background: #f3f4f6;
-}
-
-.dark-mode .bar {
-    background-color: #ffffff;
-}
-
-.dark-mode .hero {
-    background: transparent;
-}
-
-.dark-mode .hero-image-name {
-    color: #ffffff;
-}
-
-.dark-mode .hero-title,
-.dark-mode .section-title,
-.dark-mode h1, .dark-mode h2, .dark-mode h3 {
-    color: #ffffff;
-}
-
-.dark-mode .hero-subtitle,
-.dark-mode .section-subtitle,
-.dark-mode p {
-    color: #d1d5db;
-}
-
-.dark-mode .highlight {
-    color: white;
-}
-
-.dark-mode .btn-primary {
-    background: white;
-    color: var(--clr-accent);
-}
-
-.dark-mode .btn-secondary {
-    border-color: white;
-    color: white;
-}
-
-.dark-mode .btn-review {
-    border-color: white;
-    color: white;
-}
-
-.dark-mode .hero-kassen-badge {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.2);
-}
-
-.dark-mode .btn-primary::after {
-    background: var(--clr-accent);
-}
-
-.dark-mode .btn-secondary::after {
-    background: white;
-}
-
-.dark-mode .service-card {
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.2), 0 1px 4px rgba(0, 0, 0, 0.15);
-}
-
-
-.dark-mode .service-long-desc {
-    color: #d1d5db;
-    border-top-color: rgba(255, 255, 255, 0.1);
-}
-
-.dark-mode .service-meta-item {
-    border-top-color: rgba(255, 255, 255, 0.1);
-}
-
-.dark-mode .meta-label {
-    color: var(--clr-dm-muted);
-}
-
-.dark-mode .meta-value {
-    color: #d1d5db;
-}
-
-.dark-mode .service-meta-option {
-    color: #d1d5db;
-}
-
-.dark-mode .meta-option-price {
-    color: #93a8c4;
-}
-
-.dark-mode .practice {
-    background: transparent;
-}
-
-.dark-mode .practice-description {
-    color: #d1d5db;
-}
-
-.dark-mode .practice-tag {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.2);
-}
-
-.dark-mode .reviews {
-    background: #374151;
-}
-
-.dark-mode .review-card {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-}
-
-.dark-mode .review-comment {
-    color: #d1d5db;
-}
-
-.dark-mode .review-name {
-    color: #ffffff;
-}
-
-.dark-mode .hero-reviews .review-card {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.1);
-}
-
-.dark-mode .hero-reviews .review-comment {
-    color: #ffffff;
-}
-
-.dark-mode .hero-reviews .review-name {
-    color: #ffffff;
-}
-
-.dark-mode .hero-reviews .review-date {
-    color: #d1d5db;
-}
-
-.dark-mode .hero-reviews .review-more {
-    color: #3f5068;
-}
-
-.dark-mode .hero-reviews .review-more:hover {
-    color: #3f5068;
-}
-
-.dark-mode .footer {
-    background: #1a2332;
-}
-
-.dark-mode .footer-content p {
-    color: var(--clr-text-subtle);
-}
-
-.dark-mode .legal-content {
-    background: var(--clr-dm-bg);
-}
-
-.dark-mode .legal-header {
-    background: transparent;
-}
-
-.dark-mode .legal-contact-info .contact-item {
-    background: transparent;
-}
-
-.dark-mode .legal-contact-info .contact-text span,
-.dark-mode .legal-contact-info .contact-text a {
-    color: #ffffff;
-}
-
-.dark-mode .legal-info p,
-.dark-mode .legal-info li {
-    color: #d1d5db;
-}
-
-.dark-mode .legal-info a {
-    color: #3f5068;
-}
-
-.dark-mode .legal-info a:hover {
-    color: #3f5068;
 }
 
 /* Focus */
@@ -1952,7 +1650,6 @@ html.dark-mode, .dark-mode {
     font-size: 0.8rem;
 }
 
-
 /* Section animations - initial hidden state */
 .section-title,
 .section-subtitle,
@@ -2070,10 +1767,6 @@ html.dark-mode, .dark-mode {
 /* Push page content down while the banner is visible */
 body:has(.job-banner) .legal-content {
     padding-top: 140px;
-}
-
-.dark-mode .job-banner {
-    background: #2b3c54;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -2218,35 +1911,6 @@ body:has(.job-banner) .legal-content {
 
 .job-item:hover .job-item-cta svg {
     transform: translateX(3px);
-}
-
-.dark-mode .job-item {
-    background: var(--clr-dm-bg-alt);
-    border-color: var(--clr-dm-border);
-}
-
-.dark-mode .job-item:hover {
-    border-color: rgba(255, 255, 255, 0.25);
-}
-
-.dark-mode .job-item h2 {
-    color: var(--clr-dm-text);
-}
-
-.dark-mode .job-item-meta {
-    color: #a5b4cb;
-}
-
-.dark-mode .career-back {
-    color: var(--clr-dm-muted);
-}
-
-.dark-mode .career-back:hover {
-    color: #ffffff;
-}
-
-.dark-mode .practice-tag svg {
-    color: #a5b4cb;
 }
 
 @media (max-width: 768px) {
@@ -2397,48 +2061,6 @@ body:has(.job-banner) .legal-content {
     font-weight: 500;
 }
 
-.dark-mode .career-content {
-    background: var(--clr-dm-bg);
-}
-
-.dark-mode .career-header h1,
-.dark-mode .career-card h2,
-.dark-mode .career-apply h2,
-.dark-mode .career-contact-link {
-    color: var(--clr-dm-text);
-}
-
-.dark-mode .career-intro strong,
-.dark-mode .career-privacy a {
-    color: #a5b4cb;
-}
-
-.dark-mode .career-card {
-    background: var(--clr-dm-bg-alt);
-    border-color: var(--clr-dm-border);
-}
-
-.dark-mode .career-card li {
-    color: var(--clr-dm-muted);
-}
-
-.dark-mode .career-card li::before {
-    background: #a5b4cb;
-}
-
-.dark-mode .career-card-icon {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-}
-
-.dark-mode .career-contact-link svg {
-    color: #a5b4cb;
-}
-
-.dark-mode .career-apply {
-    border-top-color: var(--clr-dm-border);
-}
-
 @media (max-width: 900px) {
     .career-grid {
         grid-template-columns: 1fr;
@@ -2490,12 +2112,6 @@ body:has(.job-banner) .legal-content {
     border-radius: var(--radius);
 }
 
-.dark-mode .service-image,
-.dark-mode .gallery-slider,
-.dark-mode .hero-image {
-    background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 70%);
-}
-
 /* Stop the shimmer once the image is there (the portrait is transparent) */
 .service-image:has(img.is-loaded),
 .hero-image:has(img.is-loaded) {
@@ -2545,10 +2161,6 @@ html.js .hero-image img.is-loaded {
         box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06) !important;
     }
 
-    .dark-mode .navbar {
-        border-top-color: #374151;
-    }
-
     .nav-container {
         height: var(--nav-h);
     }
@@ -2566,32 +2178,20 @@ html.js .hero-image img.is-loaded {
         box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.1);
     }
 
-    .dark-mode .nav-menu {
-        border-bottom: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
     .nav-menu.active {
         transform: translateY(0);
     }
 
     /* Solid accent-blue menu with white text */
-    .nav-menu,
-    .dark-mode .nav-menu {
+    .nav-menu {
         background: var(--clr-accent);
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         border-top: none;
     }
 
-    .dark-mode .nav-menu {
-        background: var(--clr-accent-dark);
-    }
-
     .nav-menu .nav-link,
-    .nav-menu .nav-link:hover,
-    .dark-mode .nav-menu .nav-link,
-    .dark-mode .nav-menu .nav-link:hover {
+    .nav-menu .nav-link:hover {
         color: #ffffff;
     }
 
@@ -2600,14 +2200,12 @@ html.js .hero-image img.is-loaded {
     }
 
     /* CTA inverted so it stands out on the blue */
-    .nav-menu .cta-link,
-    .dark-mode .nav-menu .cta-link {
+    .nav-menu .cta-link {
         background: var(--clr-bg);
         color: var(--clr-accent) !important;
     }
 
-    .nav-menu .cta-link:hover,
-    .dark-mode .nav-menu .cta-link:hover {
+    .nav-menu .cta-link:hover {
         background: #ffffff;
     }
 

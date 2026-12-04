@@ -44,12 +44,8 @@ const ogImage = 'https://www.praxis-v-a.com/og-image.jpg';
 
     <slot name="head" />
 
-    <!-- Apply dark mode before paint to avoid flash -->
     <script is:inline>
         document.documentElement.classList.add('js');
-        if (localStorage.getItem('darkMode') === 'enabled') {
-            document.documentElement.classList.add('dark-mode');
-        }
     </script>
 </head>
 <body>
