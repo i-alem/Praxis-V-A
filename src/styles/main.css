@@ -2667,6 +2667,46 @@ html.js .hero-image img.is-loaded {
         transform: translateY(0);
     }
 
+    /* Solid accent-blue menu with white text */
+    .nav-menu,
+    .dark-mode .nav-menu {
+        background: var(--clr-accent);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-top: none;
+    }
+
+    .dark-mode .nav-menu {
+        background: var(--clr-accent-dark);
+    }
+
+    .nav-menu .nav-link,
+    .nav-menu .nav-link:hover,
+    .dark-mode .nav-menu .nav-link,
+    .dark-mode .nav-menu .nav-link:hover {
+        color: #ffffff;
+    }
+
+    .nav-menu .nav-link::after {
+        background-color: #ffffff;
+    }
+
+    /* CTA inverted so it stands out on the blue */
+    .nav-menu .cta-link,
+    .dark-mode .nav-menu .cta-link {
+        background: var(--clr-bg);
+        color: var(--clr-accent) !important;
+    }
+
+    .nav-menu .cta-link:hover,
+    .dark-mode .nav-menu .cta-link:hover {
+        background: #ffffff;
+    }
+
+    .nav-menu .cta-link::after {
+        background: var(--clr-accent);
+    }
+
     /* Job banner stays pinned to the top; content starts below it */
     .job-banner {
         top: 0;
