@@ -41,8 +41,8 @@ import JobBanner from './JobBanner.astro';
             <a href={PRAXIS.bookingUrl} target="_blank" class="nav-link cta-link">Termin buchen</a>
         </div>
     </div>
-    <JobBanner />
 </nav>
+<JobBanner />
 
 <script>
     // Logo click — scroll to top on home, navigate otherwise
@@ -58,6 +58,9 @@ import JobBanner from './JobBanner.astro';
         });
     }
 
+    // Fixed bar sits at the bottom on mobile, so anchors need less offset there
+    const navOffset = () => window.matchMedia('(max-width: 768px)').matches ? 16 : 70;
+
     // Smooth scroll for anchor links
     document.querySelectorAll('.nav-link[href^="/#"]').forEach(link => {
         link.addEventListener('click', (e) => {
@@ -66,7 +69,7 @@ import JobBanner from './JobBanner.astro';
                 e.preventDefault();
                 const id = href.replace('/#', '');
                 const target = document.getElementById(id);
-                if (target) window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+                if (target) window.scrollTo({ top: target.offsetTop - navOffset(), behavior: 'smooth' });
             }
         });
     });

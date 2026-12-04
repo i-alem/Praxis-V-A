@@ -1314,6 +1314,9 @@ p {
     .services-carousel {
         display: block;
         overflow-x: auto;
+        overflow-y: hidden; /* only swipe sideways; vertical swipes scroll the page */
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
@@ -2067,6 +2070,11 @@ html.dark-mode, .dark-mode {
    JOB BANNER (below navbar)
    ═══════════════════════════════════════════════════ */
 .job-banner {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    z-index: 99;
     background: var(--clr-accent);
     color: #ffffff;
     font-size: 0.9rem;
@@ -2553,5 +2561,148 @@ body:has(.job-banner) .legal-content {
 
     .career-apply {
         padding: 2.5rem 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   IMAGE SKELETONS (shimmer until the image has loaded)
+   ═══════════════════════════════════════════════════ */
+@keyframes skeleton-shimmer {
+    from { background-position: 150% 0; }
+    to   { background-position: -50% 0; }
+}
+
+.service-image,
+.gallery-slider,
+.hero-image {
+    background-image: linear-gradient(100deg, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.05) 70%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+.hero-image {
+    border-radius: var(--radius);
+}
+
+.dark-mode .service-image,
+.dark-mode .gallery-slider,
+.dark-mode .hero-image {
+    background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 70%);
+}
+
+/* Stop the shimmer once the image is there (the portrait is transparent) */
+.service-image:has(img.is-loaded),
+.hero-image:has(img.is-loaded) {
+    animation: none;
+    background-image: none;
+}
+
+html.js .service-image img,
+html.js .gallery-slide,
+html.js .hero-image img {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+html.js .service-image img.is-loaded,
+html.js .gallery-slide.is-loaded,
+html.js .hero-image img.is-loaded {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-image,
+    .gallery-slider,
+    .hero-image {
+        animation: none;
+    }
+}
+
+/* ═══════════════════════════════════════════════════
+   MOBILE: NAVIGATION AT THE BOTTOM (thumb reach)
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    :root {
+        --nav-h: 64px;
+    }
+
+    body {
+        padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .navbar {
+        top: auto;
+        bottom: 0;
+        border-bottom: none;
+        border-top: 1px solid #e5e7eb;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .dark-mode .navbar {
+        border-top-color: #374151;
+    }
+
+    .nav-container {
+        height: var(--nav-h);
+    }
+
+    /* Menu opens upwards from the bar */
+    .nav-menu {
+        top: auto;
+        bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+        transform: translateY(16px);
+        border-bottom: none;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 1.25rem 1.25rem 0 0;
+        box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .dark-mode .nav-menu {
+        border-bottom: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-menu.active {
+        transform: translateY(0);
+    }
+
+    /* Job banner stays pinned to the top; content starts below it */
+    .job-banner {
+        top: 0;
+        padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .job-banner-inner {
+        height: 40px;
+        padding: 0 2.75rem 0 1rem;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        font-size: 0.85rem;
+    }
+
+    body:has(.job-banner) {
+        padding-top: calc(40px + env(safe-area-inset-top, 0px));
+    }
+
+    .hero,
+    body:has(.job-banner) .hero {
+        padding-top: 2.5rem;
+    }
+
+    .legal-content,
+    body:has(.job-banner) .legal-content,
+    .career-content {
+        padding-top: 2.5rem;
+    }
+
+    .career-apply {
+        scroll-margin-top: 16px;
+    }
+
+    /* Buttons/badges wrap instead of pushing the page sideways (481–768px) */
+    .hero-buttons,
+    .hero-kassen {
+        flex-wrap: wrap;
     }
 }
