@@ -1,46 +1,53 @@
-// Review data for the website
+// Echte Google-Bewertungen (Google Maps, Stand Dezember 2026)
+// Texte unverändert übernommen, Namen auf Vorname + Initial gekürzt
 export const reviews = [
     {
-        name: "Maria Schmidt",
+        name: "Mark R.",
         rating: 5,
-        comment: "Truncation Truncation Truncation Truncation Truncation Truncation Truncation Truncation Truncation Sehr professionelle Behandlung! Das Team ist kompetent und freundlich. Die Praxis ist modern ausgestattet und das Personal nimmt sich viel Zeit für jeden Patienten. Ich kann diese Praxis nur weiterempfehlen und komme gerne wieder.",
-        googleUrl: "https://www.google.com/maps/reviews/@52.5200,13.4050,17z",
-        date: "vor 2 Wochen"
+        comment: "Ich war mit meiner 11 jährigen Tochter hier, wegen eines Knie Problems und bin sehr zufrieden. Die beiden haben sich gut verstanden. Es wird individuell auf die Beschwerden eingegangen, behutsam vorgegangen dann aber auch bei den Übungen gefordert.",
+        date: "Nov. 2026"
     },
     {
-        name: "Thomas Müller",
+        name: "Melanie S.",
         rating: 5,
-        comment: "Moderne Praxis mit top Ausstattung. Kann ich nur weiterempfehlen! Die Behandlung war sehr effektiv und ich habe schnell Fortschritte gemacht. Das gesamte Team ist sehr professionell und geht individuell auf die Bedürfnisse ein.",
-        googleUrl: "https://www.google.com/maps/reviews/@52.5200,13.4050,17z",
-        date: "vor 1 Monat"
+        comment: "Super Physiotherapeutin! Sie hat schnell erkannt, wo die Probleme liegen, und das Krafttraining und die manuelle Therapie gezielt darauf abgestimmt. Sie korrigiert sehr genau und nimmt meine Beschwerden wirklich ernst.",
+        date: "Okt. 2026"
     },
     {
-        name: "Anna Weber",
+        name: "Phillip T.",
         rating: 5,
-        comment: "Individuelle Behandlung und sehr gute Beratung.",
-        googleUrl: "https://www.google.com/maps/reviews/@52.5200,13.4050,17z",
-        date: "vor 3 Wochen"
+        comment: "Sehr gute Physiotherapeutin mit schönen Räumlichkeiten. Bin sehr zufrieden.",
+        date: "Nov. 2026"
     },
     {
-        name: "Michael Klein",
+        name: "Pamela K.",
         rating: 5,
-        comment: "Sehr zufrieden mit der Behandlung. Das Personal ist sehr nett.",
-        googleUrl: "https://www.google.com/maps/reviews/@52.5200,13.4050,17z",
-        date: "vor 1 Woche"
+        comment: "Tolle Praxis! Habe schnell einen Termin bekommen. Sehr kompetente Therapeutin, sie nimmt sich die Zeit für einen! Die Geräte sind sehr hochwertig und chic! Alles in allem fantastisch! Ich freue mich auf meine weiteren Termine dort.",
+        date: "Okt. 2026"
     },
     {
-        name: "Sarah Fischer",
+        name: "Heyo H.",
         rating: 5,
-        comment: "Nach nur wenigen Sitzungen deutliche Verbesserung meiner Rückenschmerzen. Das Team ist sehr professionell und erklärt jeden Behandlungsschritt ausführlich. Die moderne Ausstattung und die angenehme Atmosphäre machen jeden Termin zu einem positiven Erlebnis. Besonders beeindruckt hat mich die individuelle Betreuung und die Tatsache, dass sich das Personal wirklich Zeit nimmt.",
-        googleUrl: "https://www.google.com/maps/reviews/@52.5200,13.4050,17z",
-        date: "vor 4 Wochen"
+        comment: "Ganz klar 5 Sterne! Bin super zufrieden mit der Betreuung, sehr freundlich und kompetent! Dankeschön!",
+        date: "Nov. 2026"
     },
     {
-        name: "Robert Wagner",
+        name: "Julius D.",
         rating: 5,
-        comment: "Kompetente Beratung und effektive Behandlung. Ich kann diese Praxis jedem empfehlen, der professionelle Physiotherapie sucht. Die Räumlichkeiten sind sehr sauber und modern eingerichtet, was sofort Vertrauen schafft.",
-        googleUrl: "https://www.google.com/maps/reviews/@52.5200,13.4050,17z",
-        date: "vor 2 Wochen"
+        comment: "Ich bin sehr zufrieden mit der Physiotherapie und meine Beschwerden werden immer weniger. Ich habe auch Übungen für zu Hause bekommen. Ich kann die Praxis gut empfehlen!",
+        date: "Okt. 2026"
+    },
+    {
+        name: "Sophia R.",
+        rating: 5,
+        comment: "Super tolle Physiotherapeutin!",
+        date: "Okt. 2026"
+    },
+    {
+        name: "Ricardo V.",
+        rating: 5,
+        comment: "Super Service",
+        date: "Juni 2026"
     }
 ];
 

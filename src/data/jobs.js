@@ -53,7 +53,7 @@ export const JOBS = [
         start:    'ab sofort',
         posted:   '2026-12-01',
         teaser:   'Du arbeitest in unserer modern ausgestatteten Praxis am Kaiserdamm – mit eigenem Gerätebereich und einem herzlichen Team.',
-        address:  { locality: 'Berlin', region: 'Berlin', postalCode: '14059', street: 'Kaiserdamm 9' },
+        address:  { locality: 'Berlin', region: 'Berlin', postalCode: '14057', street: 'Kaiserdamm 9' },
         cards: [
             {
                 title: 'Deine Aufgaben',

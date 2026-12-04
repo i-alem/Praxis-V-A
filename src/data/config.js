@@ -3,11 +3,11 @@ export const PRAXIS = {
     name:       'Praxis Vital & Active',
     siteUrl:    'https://www.praxis-v-a.com',   /* ← update to your final domain */
     street:     'Kaiserdamm 9',
-    city:       '14059 Berlin',
+    city:       '14057 Berlin',
     phone:      '+49 30 86338771',
     email:      'info@praxis-v-a.com',
     bookingUrl: 'https://otr.md-therapie.de/PdQAkPyHHl7vpyWA6FCFNVHJk%2B%2BoFPda',
-    mapsUrl:    'https://www.google.com/maps/search/Kaiserdamm+9+14059+Berlin',
+    mapsUrl:    'https://www.google.com/maps/search/Kaiserdamm+9+14057+Berlin',
     hours: [
         { days: 'Mo – Fr',  time: '10:00 – 20:00' },
         { days: 'Samstag',  time: 'Geschlossen' },

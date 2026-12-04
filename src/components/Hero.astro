@@ -41,7 +41,7 @@ import { reviews, generateStars } from '../data/reviews.js';
                     {reviews.map(r => (
                         <div class="review-card">
                             <div class="review-stars" set:html={generateStars(r.rating)} />
-                            <p class="review-comment">"{r.comment}"</p>
+                            <p class="review-comment" title={r.comment}>"{r.comment}"</p>
                             <div class="review-footer">
                                 <span class="review-name">– {r.name}</span>
                                 <span class="review-date">{r.date}</span>
@@ -51,7 +51,7 @@ import { reviews, generateStars } from '../data/reviews.js';
                     {reviews.map(r => (
                         <div class="review-card">
                             <div class="review-stars" set:html={generateStars(r.rating)} />
-                            <p class="review-comment">"{r.comment}"</p>
+                            <p class="review-comment" title={r.comment}>"{r.comment}"</p>
                             <div class="review-footer">
                                 <span class="review-name">– {r.name}</span>
                                 <span class="review-date">{r.date}</span>
