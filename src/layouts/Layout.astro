@@ -44,21 +44,9 @@ const ogImage = 'https://www.praxis-v-a.com/og-image.jpg';
 
     <slot name="head" />
 
-    <script is:inline>
-        document.documentElement.classList.add('js');
-    </script>
+    <script is:inline src="/js/site.js"></script>
 </head>
 <body>
     <slot />
-
-    <!-- Image skeletons: fade images in once loaded -->
-    <script is:inline>
-        document.querySelectorAll('.service-image img, .gallery-slide, .hero-image img').forEach(function (img) {
-            function done() { img.classList.add('is-loaded'); }
-            if (img.complete && img.naturalWidth) return done();
-            img.addEventListener('load', done, { once: true });
-            img.addEventListener('error', done, { once: true });
-        });
-    </script>
 </body>
 </html>
