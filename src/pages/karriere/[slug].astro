@@ -18,6 +18,8 @@ const mailSubject = `Bewerbung: ${job.title} – ${job.location}`;
 
 const tags = [
     { icon: 'pin',   label: job.location },
+    ...(job.openings > 1 ? [{ icon: 'users', label: `${job.openings} Stellen` }] : []),
+    ...(job.salaryMax ? [{ icon: 'euro', label: `bis ${job.salaryMax.toLocaleString('de-DE')} € brutto/Monat` }] : []),
     { icon: 'clock', label: job.hours },
     { icon: 'cal',   label: `Start ${job.start}` },
 ];
@@ -31,6 +33,14 @@ const jobPosting = {
         + job.cards.map(c => `<p><strong>${c.title}</strong></p><ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>`).join(''),
     datePosted: job.posted,
     employmentType: ['FULL_TIME', 'PART_TIME'],
+    ...(job.openings && { totalJobOpenings: job.openings }),
+    ...(job.salaryMax && {
+        baseSalary: {
+            '@type': 'MonetaryAmount',
+            currency: 'EUR',
+            value: { '@type': 'QuantitativeValue', maxValue: job.salaryMax, unitText: 'MONTH' },
+        },
+    }),
     hiringOrganization: {
         '@type': 'Organization',
         name: PRAXIS.name,

@@ -21,8 +21,8 @@ import '../styles/main.css';
                 <p class="legal-label">Werde Teil unseres Teams</p>
                 <p class="career-intro">
                     Wir wachsen und suchen Physiotherapeut:innen, die mit Herz und Know-how bei der Sache sind –
-                    in Voll- oder Teilzeit oder als Minijob. Bei uns konzentrierst du dich voll und ganz auf deine
-                    Patient:innen: Du machst nur die Dokumentation, um alles andere kümmern wir uns.
+                    im Minijob, in Teil- oder Vollzeit. Bei uns arbeitest du flexibel: Du wählst deine Stunden selbst
+                    und vereinbarst die Termine direkt mit deinen Patient:innen.
                 </p>
             </div>
 
@@ -34,6 +34,8 @@ import '../styles/main.css';
                             <p>{job.teaser}</p>
                             <div class="job-item-meta">
                                 <span><Icon name="pin" />{job.location}</span>
+                                {job.openings > 1 && <span><Icon name="users" />{job.openings} Stellen</span>}
+                                {job.salaryMax && <span><Icon name="euro" />bis {job.salaryMax.toLocaleString('de-DE')} € brutto/Monat</span>}
                                 <span><Icon name="clock" />{job.hours}</span>
                                 <span><Icon name="cal" />Start {job.start}</span>
                             </div>
