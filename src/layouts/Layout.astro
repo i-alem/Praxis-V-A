@@ -45,6 +45,16 @@ const ogImage = 'https://www.praxis-v-a.com/og-image.jpg';
     <slot name="head" />
 
     <script is:inline src="/js/site.js"></script>
+
+    <!-- Umami analytics (cookieless); only counts on the live domain -->
+    <script
+        is:inline
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id="e8a67121-f348-4f72-b580-191c5ea726d1"
+        data-domains="www.praxis-v-a.com,praxis-v-a.com"
+        data-do-not-track="true"
+    ></script>
 </head>
 <body>
     <slot />

@@ -12,4 +12,23 @@ document.addEventListener('DOMContentLoaded', function () {
         img.addEventListener('load', done, { once: true });
         img.addEventListener('error', done, { once: true });
     });
+
+    // Umami opt-out button (Datenschutz page): Umami skips tracking while this flag is set
+    var optout = document.getElementById('umami-optout');
+    if (optout) {
+        var showDisabled = function () {
+            optout.textContent = 'Reichweitenmessung ist deaktiviert';
+            optout.disabled = true;
+        };
+        try {
+            if (localStorage.getItem('umami.disabled')) showDisabled();
+            optout.addEventListener('click', function () {
+                localStorage.setItem('umami.disabled', '1');
+                showDisabled();
+            });
+        } catch (e) {
+            optout.textContent = 'Widerspruch in diesem Browser nicht möglich';
+            optout.disabled = true;
+        }
+    }
 });
