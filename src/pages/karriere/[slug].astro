@@ -14,23 +14,23 @@ export function getStaticPaths() {
 
 const { job } = Astro.props;
 const pageUrl = `${PRAXIS.siteUrl}/karriere/${job.slug}.html`;
-const mailSubject = `Bewerbung: ${job.title} – ${job.location}`;
+const mailSubject = `Bewerbung: ${job.title}`;
 
 const tags = [
+    { icon: 'cal',   label: job.start.replace(/^ab/, 'Ab'), highlight: true },
     { icon: 'pin',   label: job.location },
     ...(job.openings > 1 ? [{ icon: 'users', label: `${job.openings} Stellen` }] : []),
     ...(job.salaryMax ? [{ icon: 'euro', label: `bis ${job.salaryMax.toLocaleString('de-DE')} € brutto/Monat` }] : []),
     { icon: 'clock', label: job.hours },
-    { icon: 'cal',   label: `Start ${job.start}` },
 ];
 
 // Structured data for Google Jobs
 const jobPosting = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
-    title: job.title,
+    title: `${job.title} (m/w/d)`,
     description: `<p>${job.teaser}</p>`
-        + job.cards.map(c => `<p><strong>${c.title}</strong></p><ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>`).join(''),
+        + job.sections.map(c => `<p><strong>${c.title}</strong></p><ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>`).join(''),
     datePosted: job.posted,
     employmentType: ['FULL_TIME', 'PART_TIME'],
     ...(job.openings && { totalJobOpenings: job.openings }),
@@ -62,13 +62,13 @@ const jobPosting = {
 ---
 
 <Layout
-    title={`${job.title} – Karriere – Praxis Vital & Active`}
-    description={`Wir suchen ${job.title} in ${job.location}. ${job.teaser}`}
+    title={`${job.title} (m/w/d) – Praxis Vital & Active`}
+    description={`Wir suchen: ${job.title} (m/w/d), ${job.start}. ${job.teaser}`}
     ogUrl={pageUrl}
 >
     <script type="application/ld+json" set:html={JSON.stringify(jobPosting)} slot="head" />
     <Navigation />
-    <main class="career-content">
+    <main class="career-content job-page">
         <div class="container">
             <a href="/karriere.html" class="career-back">
                 <Icon name="back" />
@@ -76,12 +76,11 @@ const jobPosting = {
             </a>
 
             <header class="career-header">
-                <p class="legal-label">Karriere</p>
-                <h1>{job.title}</h1>
+                <h1>{job.title} (m/w/d)</h1>
                 <p class="career-intro">{job.teaser}</p>
                 <div class="practice-tags">
                     {tags.map(t => (
-                        <span class="practice-tag"><Icon name={t.icon} />{t.label}</span>
+                        <span class:list={["practice-tag", { "practice-tag-highlight": t.highlight }]}><Icon name={t.icon} />{t.label}</span>
                     ))}
                 </div>
                 <div class="career-buttons">
@@ -90,10 +89,9 @@ const jobPosting = {
                 </div>
             </header>
 
-            <div class="career-grid">
-                {job.cards.map(c => (
-                    <section class="career-card">
-                        <div class="career-card-icon"><Icon name={c.icon} strokeWidth={1.75} /></div>
+            <div class="career-sections">
+                {job.sections.map(c => (
+                    <section class="career-section">
                         <h2>{c.title}</h2>
                         <ul>
                             {c.items.map(i => <li>{i}</li>)}

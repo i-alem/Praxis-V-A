@@ -30,12 +30,14 @@
     /* Colours */
     --clr-bg:           #fdf5ec;   /* warm cream background */
     --clr-text:         #1f2937;   /* near-black body text  */
-    --clr-text-muted:   #6b7280;   /* secondary text        */
-    --clr-text-subtle:  #9ca3af;   /* footer copyright, placeholders */
+    --clr-text-muted:   #4b5563;   /* the one grey: secondary text on light backgrounds */
     --clr-accent:       #3f5068;   /* dark-blue accent / buttons */
     --clr-accent-dark:  #2b3c54;   /* hover darken of accent */
-    --clr-border:       rgba(0, 0, 0, 0.08);
-    --clr-separator:    #e5e7eb;
+    --clr-highlight:    #f5a54a;   /* yellow-orange: "Ab sofort" tag on job pages (use dark text on it) */
+    --clr-border:       rgba(0, 0, 0, 0.08);   /* borders and divider lines on light backgrounds */
+    --clr-on-dark:        rgba(255, 255, 255, 0.75);   /* text on the dark footer */
+    --clr-on-dark-subtle: rgba(255, 255, 255, 0.55);   /* small print on the dark footer */
+    --clr-on-dark-line:   rgba(255, 255, 255, 0.1);    /* divider lines on the dark footer */
 
     /* Typography */
     --font-serif:       'Crimson Text', serif;
@@ -104,7 +106,7 @@ p {
     width: 100%;
     background: rgba(253, 245, 236, 0.92);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--clr-border);
     z-index: 100;
     transition: background 0.3s ease, box-shadow 0.3s ease;
 }
@@ -148,7 +150,7 @@ p {
 
 .nav-link {
     text-decoration: none;
-    color: #4b5563;
+    color: var(--clr-text-muted);
     font-weight: 500;
     transition: color 0.3s ease;
     position: relative;
@@ -249,7 +251,7 @@ p {
 
 .hero-subtitle {
     font-size: 1.125rem;
-    color: #6b7280;
+    color: var(--clr-text-muted);
     margin-bottom: 2rem;
     line-height: 1.6;
     opacity: 0;
@@ -389,7 +391,7 @@ p {
 
 .section-subtitle {
     font-size: 1.125rem;
-    color: #6b7280;
+    color: var(--clr-text-muted);
     max-width: 600px;
     margin: 0 auto;
 
@@ -515,7 +517,7 @@ p {
 
 .service-long-desc {
     font-size: 0.875rem;
-    color: #4b5563;
+    color: var(--clr-text-muted);
     line-height: 1.65;
     margin-bottom: 0;
     padding: 1.25rem 0 1rem;
@@ -548,7 +550,7 @@ p {
 
 .meta-value {
     font-size: 0.85rem;
-    color: #4b5563;
+    color: var(--clr-text-muted);
 }
 
 .service-meta-option {
@@ -556,7 +558,7 @@ p {
     justify-content: center;
     gap: 0.5rem;
     font-size: 0.85rem;
-    color: #4b5563;
+    color: var(--clr-text-muted);
 }
 
 .meta-option-price {
@@ -763,14 +765,14 @@ p {
 }
 
 .review-comment {
-    color: #6b7280;
+    color: var(--clr-text-muted);
     line-height: 1.6;
     margin-bottom: 1rem;
     font-size: 0.95rem;
 }
 
 .review-name {
-    color: #374151;
+    color: var(--clr-text);
     font-size: 0.875rem;
     font-weight: 500;
 }
@@ -821,7 +823,7 @@ p {
 }
 
 .footer-description {
-    color: #d1d5db;
+    color: var(--clr-on-dark);
     line-height: 1.6;
     margin-bottom: 0;
 }
@@ -831,7 +833,7 @@ p {
     align-items: flex-start;
     gap: 0.75rem;
     margin-bottom: 1rem;
-    color: #d1d5db;
+    color: var(--clr-on-dark);
 }
 
 .contact-item svg {
@@ -848,7 +850,7 @@ p {
 }
 
 .contact-text a {
-    color: #d1d5db;
+    color: var(--clr-on-dark);
     text-decoration: none;
     transition: color 0.3s ease;
     position: relative;
@@ -877,7 +879,7 @@ p {
     display: flex;
     justify-content: space-between;
     margin-bottom: 0.5rem;
-    color: #d1d5db;
+    color: var(--clr-on-dark);
 }
 
 .day {
@@ -889,7 +891,7 @@ p {
     justify-content: space-between;
     align-items: center;
     padding-top: 2rem;
-    border-top: 1px solid #374151;
+    border-top: 1px solid var(--clr-on-dark-line);
     gap: 2rem;
 }
 
@@ -897,7 +899,7 @@ p {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: #9ca3af;
+    color: var(--clr-on-dark-subtle);
     font-size: 0.875rem;
 }
 
@@ -906,7 +908,7 @@ p {
     align-items: center;
     gap: 0.5rem;
     position: relative;
-    color: #d1d5db;
+    color: var(--clr-on-dark);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
@@ -942,7 +944,7 @@ p {
 }
 
 .footer-legal a {
-    color: #9ca3af;
+    color: var(--clr-on-dark-subtle);
     text-decoration: none;
     font-size: 0.875rem;
     transition: color 0.3s ease;
@@ -965,11 +967,11 @@ p {
 }
 
 .footer-legal a:hover {
-    color: #d1d5db;
+    color: var(--clr-on-dark);
 }
 
 .footer-content p {
-    color: var(--clr-text-subtle);
+    color: var(--clr-on-dark-subtle);
     margin: 0;
 }
 
@@ -1098,7 +1100,7 @@ p {
 }
 
 .legal-info p {
-    color: #6b7280;
+    color: var(--clr-text-muted);
     line-height: 1.7;
     margin-bottom: 1rem;
     font-size: 1.125rem;
@@ -1110,7 +1112,7 @@ p {
 }
 
 .legal-info li {
-    color: #6b7280;
+    color: var(--clr-text-muted);
     line-height: 1.6;
     margin-bottom: 0.5rem;
     font-size: 1.125rem;
@@ -1646,7 +1648,7 @@ p {
 }
 
 .hero-reviews .review-date {
-    color: #6b7280;
+    color: var(--clr-text-muted);
     font-size: 0.8rem;
 }
 
@@ -1938,68 +1940,56 @@ body:has(.job-banner) .legal-content {
     margin-top: 2rem;
 }
 
-.career-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 4rem;
-}
-
-.career-card {
+.career-sections {
+    max-width: 960px;
+    margin: 0 auto 4rem;
     background: rgba(255, 255, 255, 0.55);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-    padding: 2rem 1.75rem;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    transition: transform var(--ease), box-shadow var(--ease);
 }
 
-.career-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+/* Each block: heading on the left, list on the right (stacked on mobile) */
+.career-section {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 3rem;
 }
 
-.career-card-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(63, 80, 104, 0.1);
-    color: var(--clr-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1.25rem;
+.career-section + .career-section {
+    border-top: 1px solid var(--clr-border);
 }
 
-.career-card-icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-.career-card h2 {
+.career-section h2 {
     font-size: 1.6rem;
+    line-height: 1.25;
     color: var(--clr-text);
 }
 
-.career-card ul {
+.career-section ul {
     list-style: none;
 }
 
-.career-card li {
+.career-section li {
     position: relative;
     padding-left: 1.5rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
     color: var(--clr-text-muted);
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
-.career-card li::before {
+.career-section li:last-child {
+    margin-bottom: 0;
+}
+
+.career-section li::before {
     content: '';
     position: absolute;
     left: 0;
-    top: 0.55em;
-    width: 0.5rem;
-    height: 0.5rem;
+    top: 0.7em;
+    width: 0.25rem;
+    height: 0.25rem;
     border-radius: 50%;
     background: var(--clr-accent);
 }
@@ -2009,7 +1999,7 @@ body:has(.job-banner) .legal-content {
     max-width: 680px;
     margin: 0 auto;
     padding: 3rem 2rem;
-    border-top: 1px solid var(--clr-separator);
+    border-top: 1px solid var(--clr-border);
     scroll-margin-top: 90px;
 }
 
@@ -2061,12 +2051,42 @@ body:has(.job-banner) .legal-content {
     font-weight: 500;
 }
 
-@media (max-width: 900px) {
-    .career-grid {
+/* Job detail page: one clear type scale
+   title 2.75rem · section headings 1.6rem · text 1rem · small 0.875rem */
+.practice-tag-highlight {
+    background: var(--clr-highlight);
+    border-color: var(--clr-highlight);
+    color: var(--clr-text);
+    font-weight: 600;
+}
+
+.job-page .career-header h1 {
+    font-size: 2.75rem;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    text-wrap: balance;   /* even line lengths instead of one orphaned word */
+}
+
+.job-page .career-intro,
+.job-page .career-apply > p,
+.job-page .career-contact-link {
+    font-size: 1rem;
+}
+
+.job-page .career-back,
+.job-page .career-privacy {
+    font-size: 0.875rem;
+}
+
+.job-page .career-apply h2 {
+    font-size: 1.6rem;
+}
+
+@media (max-width: 768px) {
+    .career-section {
         grid-template-columns: 1fr;
-        max-width: 560px;
-        margin-left: auto;
-        margin-right: auto;
+        gap: 1rem;
+        padding: 1.75rem 1.5rem;
     }
 }
 
@@ -2083,7 +2103,8 @@ body:has(.job-banner) .legal-content {
         padding-top: 110px;
     }
 
-    .career-header h1 {
+    .career-header h1,
+    .job-page .career-header h1 {
         font-size: 2rem;
     }
 
@@ -2156,7 +2177,7 @@ html.js .hero-image img.is-loaded {
         top: auto;
         bottom: 0;
         border-bottom: none;
-        border-top: 1px solid #e5e7eb;
+        border-top: 1px solid var(--clr-border);
         padding-bottom: env(safe-area-inset-bottom, 0px);
         box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06) !important;
     }
