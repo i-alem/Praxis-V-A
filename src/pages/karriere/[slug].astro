@@ -95,14 +95,19 @@ const jobPosting = {
                 )}
             </header>
 
+            <!-- Same split as the printed job ad: tasks + requirements left, benefits right -->
             <div class="career-sections">
-                {job.sections.map(c => (
-                    <section class="career-section">
-                        <h2>{c.title}</h2>
-                        <ul>
-                            {c.items.map(i => <li>{i}</li>)}
-                        </ul>
-                    </section>
+                {[job.sections.slice(0, 2), job.sections.slice(2)].map(column => (
+                    <div class="career-column">
+                        {column.map(c => (
+                            <section class="career-section">
+                                <h2>{c.title}</h2>
+                                <ul>
+                                    {c.items.map(i => <li>{i}</li>)}
+                                </ul>
+                            </section>
+                        ))}
+                    </div>
                 ))}
             </div>
 

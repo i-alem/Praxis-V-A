@@ -45,7 +45,7 @@
 
     /* Spacing */
     --nav-h:            70px;
-    --banner-h:         50px;   /* height of the job banner */
+    --banner-h:         76px;   /* height of the job banner (ticker 42px + link row 34px) */
     --radius:           1rem;
     --radius-sm:        0.5rem;
 
@@ -1686,16 +1686,17 @@ p {
     font-size: 0.95rem;
 }
 
+/* Two rows: ticker on top, fixed link row below */
 .job-banner-inner {
     display: flex;
-    align-items: stretch;
+    flex-direction: column;
     height: var(--banner-h);
 }
 
 /* Ticker: text runs right to left in an endless loop */
 .job-banner-ticker {
     flex: 1;
-    min-width: 0;
+    min-height: 0;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -1739,14 +1740,21 @@ p {
     to   { transform: translateX(-50%); }
 }
 
-/* Fixed part on the right: link and close button */
-.job-banner-link {
+/* Fixed row below the ticker: link centered, close button on the right */
+.job-banner-bar {
+    position: relative;
     flex-shrink: 0;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    background: var(--clr-accent-dark);
+}
+
+.job-banner-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0 1.5rem;
-    background: var(--clr-accent-dark);
     color: #ffffff;
     font-weight: 600;
     text-decoration: none;
@@ -1755,7 +1763,7 @@ p {
 }
 
 .job-banner-link:hover {
-    background: #22314a;
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .job-banner-link svg {
@@ -1769,11 +1777,13 @@ p {
 }
 
 .job-banner-close {
-    flex-shrink: 0;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
     width: 3rem;
-    background: var(--clr-accent-dark);
+    background: none;
     border: none;
-    border-left: 1px solid rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.75);
     display: flex;
     align-items: center;
@@ -1983,31 +1993,32 @@ body:has(.job-banner) .legal-content {
     margin-top: 2rem;
 }
 
+/* Two columns like the printed job ad:
+   left = Aufgaben + Anforderungen, right = Angebot (stacked on mobile) */
 .career-sections {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 0 auto 4rem;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
     background: rgba(255, 255, 255, 0.55);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
-/* Each block: heading on the left, list on the right (stacked on mobile) */
-.career-section {
-    display: grid;
-    grid-template-columns: 220px 1fr;
+.career-column {
+    display: flex;
+    flex-direction: column;
     gap: 2.5rem;
-    padding: 2.5rem 3rem;
-}
-
-.career-section + .career-section {
-    border-top: 1px solid var(--clr-border);
 }
 
 .career-section h2 {
     font-size: 1.6rem;
     line-height: 1.25;
-    color: var(--clr-text);
+    color: var(--clr-accent);
+    margin-bottom: 1rem;
 }
 
 .career-section ul {
@@ -2148,9 +2159,9 @@ body:has(.job-banner) .legal-content {
 }
 
 @media (max-width: 768px) {
-    .career-section {
+    .career-sections {
         grid-template-columns: 1fr;
-        gap: 1rem;
+        gap: 2.5rem;
         padding: 1.75rem 1.5rem;
     }
 }
@@ -2302,15 +2313,11 @@ html.js .hero-image img.is-loaded {
     }
 
     :root {
-        --banner-h: 46px;
+        --banner-h: 72px;
     }
 
     .job-banner {
         font-size: 0.875rem;
-    }
-
-    .job-banner-link {
-        padding: 0 1rem;
     }
 
     .job-banner-close {
