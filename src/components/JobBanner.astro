@@ -1,15 +1,27 @@
 ---
 // Hidden on the career page itself
 const onCareerPage = Astro.url.pathname.includes('karriere');
+
+// Ticker message. It is repeated so the strip is always full and loops seamlessly.
+const message = 'Physiotherapeut:innen (m/w/d) für unsere Praxis in Berlin und für Heimbesuche in Beelitz';
+const repeat = [0, 1, 2, 3];
 ---
 
 {!onCareerPage && (
     <div class="job-banner" id="jobBanner">
         <div class="job-banner-inner">
-            <span class="job-banner-text">
-                <strong>Wir suchen Verstärkung!</strong>
-                <span class="job-banner-long"> Physiotherapeut:innen (m/w/d) für unsere Praxis in Berlin und für Heimbesuche in Beelitz.</span>
-            </span>
+            <div class="job-banner-ticker">
+                <p class="sr-only">Wir suchen Verstärkung! {message}.</p>
+                <div class="job-banner-track" aria-hidden="true">
+                    {[0, 1].map(() => (
+                        <div class="job-banner-group">
+                            {repeat.map(() => (
+                                <span class="job-banner-item"><strong>Wir suchen Verstärkung!</strong>{" "}{message}</span>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            </div>
             <a href="/karriere.html" class="job-banner-link">
                 Mehr erfahren
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

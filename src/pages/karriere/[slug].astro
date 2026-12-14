@@ -87,6 +87,12 @@ const jobPosting = {
                     <a href={`mailto:${PRAXIS.email}?subject=${encodeURIComponent(mailSubject)}`} class="btn btn-primary">Jetzt bewerben</a>
                     <a href="#bewerbung" class="btn btn-secondary">So bewirbst du dich</a>
                 </div>
+                {job.pdf && (
+                    <a href={job.pdf} class="career-download" download>
+                        <Icon name="download" />
+                        Stellenanzeige als PDF herunterladen
+                    </a>
+                )}
             </header>
 
             <div class="career-sections">

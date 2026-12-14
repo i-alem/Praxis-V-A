@@ -1,6 +1,7 @@
 // Open positions — add, edit or remove jobs here.
 // Each job gets its own page at /karriere/<slug>.html
-// Optional: openings (number of positions), salaryMax (gross €/month, full-time)
+// Optional: openings (number of positions), salaryMax (gross €/month, full-time),
+//           pdf (path to a downloadable job ad in /public, shown as a download link)
 // sections: the three blocks on the job page (Aufgaben, Anforderungen, Angebot)
 export const JOBS = [
     {
@@ -9,8 +10,9 @@ export const JOBS = [
         location:  'Beelitz bei Berlin',
         hours:     'Minijob, Teil- oder Vollzeit',
         start:     'ab sofort',
-        salaryMax: 5000,
+        salaryMax: 4800,
         posted:    '2026-12-09',
+        pdf:       '/downloads/stellenanzeige-physiotherapeut-heimbesuche-beelitz.pdf',
         teaser:    'Du behandelst Bewohner:innen in den Pflegeheimen, die wir in Beelitz und Umgebung betreuen – und auf Wunsch auch Patient:innen in unserer Praxis in Charlottenburg am Lietzensee.',
         address:   { locality: 'Beelitz', region: 'Brandenburg', postalCode: '14547' },
         sections: [
@@ -35,14 +37,15 @@ export const JOBS = [
             {
                 title: 'Das bieten wir dir',
                 items: [
-                    'Bis zu 5.000 € brutto pro Monat in Vollzeit (40 Stunden pro Woche). In Teilzeit oder im Minijob verdienst du anteilig.',
+                    'Bis zu 4.800 € brutto pro Monat in Vollzeit (40 Stunden pro Woche). In Teilzeit oder im Minijob verdienst du anteilig.',
                     'Du betreust einen festen Patientenstamm in Beelitz und Umgebung, mit kurzen Wegen.',
-                    'Du kannst auch in unserer Praxis in Charlottenburg am Lietzensee arbeiten. Wenn du möchtest, kombinierst du die Heimbesuche mit der Arbeit in der Praxis.',
-                    'Du vereinbarst die Therapietermine direkt mit deinen Patient:innen. So bestimmst du deine Arbeitszeiten flexibel selbst.',
+                    'Du kannst auch in unserer Praxis in Charlottenburg am Lietzensee arbeiten.',
+                    'Du vereinbarst die Therapietermine direkt mit deinen Patient:innen. Du bestimmst deine Arbeitszeiten flexibel selbst.',
                     'Sachbezüge von 50 € pro Monat, zum Beispiel für Tankgutscheine, Fitnessstudio oder beides. Die Aufteilung wählst du selbst.',
                     'Gesundheitsförderung von bis zu 600 € pro Jahr. Die Förderung gilt nur für zertifizierte Kurse, zum Beispiel Rückentraining oder Stressprävention.',
+                    'Betriebliche Altersvorsorge mit 100 € pro Monat.',
                     'Einmaliger Bonus von 1.000 € nach bestandener Probezeit.',
-                    'Wir unterstützen deine Fortbildungen finanziell. Die Höhe vereinbaren wir individuell mit dir.',
+                    'Zuschuss für Fortbildungen von bis zu 1.000 € pro Jahr.',
                     'Du bekommst ein eigenes Arbeits-iPad für Terminplanung und Dokumentation.',
                 ],
             },
@@ -54,7 +57,7 @@ export const JOBS = [
         location:  'Berlin-Charlottenburg',
         hours:     'Minijob, Teil- oder Vollzeit',
         start:     'ab sofort',
-        salaryMax: 5000,
+        salaryMax: 4800,
         posted:    '2026-12-09',
         teaser:    'Du arbeitest in unserer modern ausgestatteten Praxis in Charlottenburg am Lietzensee – mit eigenem Gerätebereich und einem herzlichen Team.',
         address:   { locality: 'Berlin', region: 'Berlin', postalCode: '14057', street: 'Kaiserdamm 9' },
@@ -80,12 +83,13 @@ export const JOBS = [
             {
                 title: 'Das bieten wir dir',
                 items: [
-                    'Bis zu 5.000 € brutto pro Monat in Vollzeit (40 Stunden pro Woche). In Teilzeit oder im Minijob verdienst du anteilig.',
-                    'Du vereinbarst die Therapietermine direkt mit deinen Patient:innen. So bestimmst du deine Arbeitszeiten flexibel selbst.',
+                    'Bis zu 4.800 € brutto pro Monat in Vollzeit (40 Stunden pro Woche). In Teilzeit oder im Minijob verdienst du anteilig.',
+                    'Du vereinbarst die Therapietermine direkt mit deinen Patient:innen. Du bestimmst deine Arbeitszeiten flexibel selbst.',
                     'Sachbezüge von 50 € pro Monat, zum Beispiel für Tankgutscheine, Fitnessstudio oder beides. Die Aufteilung wählst du selbst.',
                     'Gesundheitsförderung von bis zu 600 € pro Jahr. Die Förderung gilt nur für zertifizierte Kurse, zum Beispiel Rückentraining oder Stressprävention.',
+                    'Betriebliche Altersvorsorge mit 100 € pro Monat.',
                     'Einmaliger Bonus von 1.000 € nach bestandener Probezeit.',
-                    'Wir unterstützen deine Fortbildungen finanziell. Die Höhe vereinbaren wir individuell mit dir.',
+                    'Zuschuss für Fortbildungen von bis zu 1.000 € pro Jahr.',
                     'Du bekommst ein eigenes Arbeits-iPad für Terminplanung und Dokumentation.',
                     'Du trainierst kostenlos an unseren Geräten.',
                     'Moderne, helle Praxisräume mit separatem Bad und Dusche für Mitarbeiter:innen',
