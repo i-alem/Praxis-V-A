@@ -12,7 +12,7 @@ export const JOBS = [
         start:     'ab sofort',
         salaryMax: 4800,
         posted:    '2026-12-09',
-        pdf:       '/downloads/stellenanzeige-physiotherapeut-heimbesuche-beelitz.pdf',
+        pdf:       '/downloads/stellenanzeige-physiotherapeut-beelitz.pdf',
         teaser:    'Du behandelst Bewohner:innen in den Pflegeheimen, die wir in Beelitz und Umgebung betreuen – und auf Wunsch auch Patient:innen in unserer Praxis in Charlottenburg am Lietzensee.',
         address:   { locality: 'Beelitz', region: 'Brandenburg', postalCode: '14547' },
         sections: [
@@ -53,21 +53,20 @@ export const JOBS = [
     },
     {
         slug:      'praxis-berlin',
-        title:     'Physiotherapeut:in für unsere Praxis in Berlin',
+        title:     'Physiotherapeut:in in Charlottenburg am Lietzensee',
         location:  'Berlin-Charlottenburg',
         hours:     'Minijob, Teil- oder Vollzeit',
         start:     'ab sofort',
-        salaryMax: 4800,
+        salaryMax: 4300,
         posted:    '2026-12-09',
-        teaser:    'Du arbeitest in unserer modern ausgestatteten Praxis in Charlottenburg am Lietzensee – mit eigenem Gerätebereich und einem herzlichen Team.',
+        pdf:       '/downloads/stellenanzeige-physiotherapeut-charlottenburg.pdf',
+        teaser:    'Du behandelst Patient:innen in unserer Praxis in Charlottenburg am Lietzensee und bestimmst deine Arbeitszeiten flexibel selbst.',
         address:   { locality: 'Berlin', region: 'Berlin', postalCode: '14057', street: 'Kaiserdamm 9' },
         sections: [
             {
                 title: 'Deine Aufgaben',
                 items: [
                     'Du behandelst Patient:innen in unserer Praxis in Charlottenburg am Lietzensee.',
-                    'Du setzt Krankengymnastik, Manuelle Therapie, Lymphdrainage und weitere Heilmittel nach ärztlicher Verordnung ein.',
-                    'Du trainierst mit deinen Patient:innen an unseren Geräten: Physiowall, Beinpresse und Romboflex.',
                     'Du dokumentierst die Behandlungen auf dem Arbeits-iPad.',
                 ],
             },
@@ -83,7 +82,8 @@ export const JOBS = [
             {
                 title: 'Das bieten wir dir',
                 items: [
-                    'Bis zu 4.800 € brutto pro Monat in Vollzeit (40 Stunden pro Woche). In Teilzeit oder im Minijob verdienst du anteilig.',
+                    'Bis zu 4.300 € brutto pro Monat in Vollzeit (40 Stunden pro Woche). In Teilzeit oder im Minijob verdienst du anteilig.',
+                    'Du arbeitest in unserer Praxis in Charlottenburg am Lietzensee.',
                     'Du vereinbarst die Therapietermine direkt mit deinen Patient:innen. Du bestimmst deine Arbeitszeiten flexibel selbst.',
                     'Sachbezüge von 50 € pro Monat, zum Beispiel für Tankgutscheine, Fitnessstudio oder beides. Die Aufteilung wählst du selbst.',
                     'Gesundheitsförderung von bis zu 600 € pro Jahr. Die Förderung gilt nur für zertifizierte Kurse, zum Beispiel Rückentraining oder Stressprävention.',
@@ -91,8 +91,6 @@ export const JOBS = [
                     'Einmaliger Bonus von 1.000 € nach bestandener Probezeit.',
                     'Zuschuss für Fortbildungen von bis zu 1.000 € pro Jahr.',
                     'Du bekommst ein eigenes Arbeits-iPad für Terminplanung und Dokumentation.',
-                    'Du trainierst kostenlos an unseren Geräten.',
-                    'Moderne, helle Praxisräume mit separatem Bad und Dusche für Mitarbeiter:innen',
                 ],
             },
         ],
